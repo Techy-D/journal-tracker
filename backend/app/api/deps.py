@@ -1,8 +1,9 @@
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from supabase import Client
 from supabase_auth.errors import AuthError
 
-from app.db.supabase import SupabaseConfigError, get_supabase_client
+from app.db.supabase import SupabaseConfigError, create_user_client, get_supabase_client
 from app.schemas.auth import CurrentUser
 
 # auto_error=False lets us return our own 401 (instead of FastAPI's default).
@@ -51,3 +52,11 @@ def get_current_user(
 
     user = response.user
     return CurrentUser(id=user.id, email=user.email, access_token=token)
+
+
+def get_user_client(user: CurrentUser = Depends(get_current_user)) -> Client:
+    """A fresh Supabase client that acts as the logged-in user (RLS applies).
+
+    Use in endpoints with: db: Client = Depends(get_user_client)
+    """
+    return create_user_client(user.access_token)
