@@ -1,0 +1,51 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+
+  /* Warm cream */
+  --color-cream-50: #fffaf3;
+  --color-cream-100: #fdf3e4;
+  --color-cream-200: #f8e6cc;
+
+  /* Blush pink */
+  --color-blush-50: #fff1f4;
+  --color-blush-100: #ffe0e8;
+  --color-blush-200: #ffc7d6;
+  --color-blush-300: #ffa3bd;
+  --color-blush-400: #f77fa3;
+  --color-blush-500: #e85d8a;
+
+  /* Lavender */
+  --color-lav-50: #f6f2ff;
+  --color-lav-100: #ece4ff;
+  --color-lav-200: #dccfff;
+  --color-lav-300: #c4b0fb;
+  --color-lav-400: #a68af0;
+  --color-lav-500: #8766dd;
+  --color-lav-600: #6d4cc2;
+
+  /* Text */
+  --color-ink: #3b2f4a;
+  --color-ink-soft: #7a6d8a;
+
+  /* Soft, tinted shadows */
+  --shadow-soft: 0 10px 30px -12px rgb(167 138 240 / 0.35);
+  --shadow-dreamy: 0 20px 45px -18px rgb(232 93 138 / 0.4);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: var(--color-cream-50);
+  -webkit-font-smoothing: antialiased;
+}
