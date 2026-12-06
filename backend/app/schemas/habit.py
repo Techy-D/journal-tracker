@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -34,3 +34,30 @@ class HabitResponse(BaseModel):
     is_active: bool
     created_at: datetime
     updated_at: datetime
+
+
+class HabitLogCreate(BaseModel):
+    """Data the client sends to log a habit for a day.
+
+    habit_id comes from the URL and user_id comes from auth, never from the body.
+    """
+
+    log_date: date = Field(default_factory=date.today)
+    completed: bool = True
+
+
+class HabitLogUpdate(BaseModel):
+    """Data the client sends to change an existing log (e.g. un-tick a day)."""
+
+    completed: bool
+
+
+class HabitLogResponse(BaseModel):
+    """A habit log as returned by the API."""
+
+    id: UUID
+    habit_id: UUID
+    user_id: UUID
+    log_date: date
+    completed: bool
+    created_at: datetime
