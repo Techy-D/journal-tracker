@@ -7,4 +7,14 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  server: {
+    // Dev only: the browser calls /api/v1/... on the Vite origin and Vite
+    // forwards it to FastAPI, so no CORS changes are needed on the backend.
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+      },
+    },
+  },
 })

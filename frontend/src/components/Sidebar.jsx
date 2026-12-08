@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -5,8 +6,10 @@ import {
   ListChecks,
   Settings,
   Sparkles,
+  LogOut,
   X,
 } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
 
 const navItems = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
@@ -16,6 +19,25 @@ const navItems = [
 ];
 
 export default function Sidebar({ open, onClose }) {
+  const { signOut } = useAuth();
+  const [signingOut, setSigningOut] = useState(false);
+  const [logoutError, setLogoutError] = useState("");
+
+  const handleLogout = async () => {
+    setSigningOut(true);
+    setLogoutError("");
+
+    const { error } = await signOut();
+
+    if (error) {
+      console.error("Sign out failed:", error);
+      setLogoutError("Couldn't sign you out. Please try again.");
+      setSigningOut(false);
+    }
+    // On success we do nothing here: the auth listener clears the session
+    // and ProtectedRoute redirects to /login.
+  };
+
   return (
     <>
       {/* Dim overlay (mobile/tablet only) */}
@@ -78,14 +100,36 @@ export default function Sidebar({ open, onClose }) {
           ))}
         </nav>
 
-        {/* Footer note */}
-        <div className="mt-auto rounded-3xl bg-gradient-to-br from-cream-100 to-blush-50 p-4 text-center">
-          <p className="font-display text-sm font-semibold text-ink">
-            Today is a fresh page
-          </p>
-          <p className="mt-1 text-xs text-ink-soft">
-            Write a little, breathe a lot.
-          </p>
+        {/* Logout + footer note */}
+        <div className="mt-auto flex flex-col gap-3">
+          <div>
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={signingOut}
+              className="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-ink-soft transition-all hover:bg-blush-50 hover:text-blush-500 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <LogOut size={20} />
+              {signingOut ? "Signing out…" : "Log out"}
+            </button>
+            {logoutError && (
+              <p
+                role="alert"
+                className="mt-2 px-4 text-xs font-semibold text-blush-500"
+              >
+                {logoutError}
+              </p>
+            )}
+          </div>
+
+          <div className="rounded-3xl bg-gradient-to-br from-cream-100 to-blush-50 p-4 text-center">
+            <p className="font-display text-sm font-semibold text-ink">
+              Today is a fresh page
+            </p>
+            <p className="mt-1 text-xs text-ink-soft">
+              Write a little, breathe a lot.
+            </p>
+          </div>
         </div>
       </aside>
     </>
