@@ -1,41 +1,28 @@
-import { Routes, Route } from "react-router-dom";
-import DashboardLayout from "./components/DashboardLayout";
-import Dashboard from "./pages/Dashboard";
-import PlaceholderPage from "./pages/PlaceholderPage";
+import { Routes, Route } from 'react-router-dom'
+import DashboardLayout from './components/DashboardLayout'
+import ProtectedRoute from './components/ProtectedRoute'
+import Dashboard from './pages/Dashboard'
+import Journal from './pages/Journal'
+import PlaceholderPage from './pages/PlaceholderPage'
+import Login from './pages/Login'
+import Register from './pages/Register'
 
 export default function App() {
   return (
     <Routes>
-      <Route element={<DashboardLayout />}>
-        <Route path="/" element={<Dashboard />} />
-        <Route
-          path="/journal"
-          element={
-            <PlaceholderPage
-              title="My Journal"
-              message="Your journal entries will live here soon."
-            />
-          }
-        />
-        <Route
-          path="/habits"
-          element={
-            <PlaceholderPage
-              title="Habits"
-              message="Your habit tracker will live here soon."
-            />
-          }
-        />
-        <Route
-          path="/settings"
-          element={
-            <PlaceholderPage
-              title="Settings"
-              message="Settings are coming in a later batch."
-            />
-          }
-        />
+      {/* Public routes */}
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+
+      {/* Protected routes */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<DashboardLayout />}>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/journal" element={<Journal />} />
+          <Route path="/habits" element={<PlaceholderPage title="Habits" />} />
+          <Route path="/settings" element={<PlaceholderPage title="Settings" />} />
+        </Route>
       </Route>
     </Routes>
-  );
+  )
 }
